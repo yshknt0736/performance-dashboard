@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; manifest-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="投資成績">
+<meta name="theme-color" content="#151921">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151921'/%3E%3Cpolyline points='10,46 24,32 35,38 54,18' fill='none' stroke='%233b82f6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151921'/%3E%3Cpolyline points='10,46 24,32 35,38 54,18' fill='none' stroke='%233b82f6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E6%8A%95%E8%B3%87%E6%88%90%E7%B8%BE%20%E3%83%80%E3%83%83%E3%82%B7%E3%83%A5%E3%83%9C%E3%83%BC%E3%83%89%22%2C%22short_name%22%3A%22%E6%8A%95%E8%B3%87%E6%88%90%E7%B8%BE%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%2F%22%2C%22background_color%22%3A%22%230c0f14%22%2C%22theme_color%22%3A%22%23151921%22%7D">
+<title>投資成績 ダッシュボード</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f3f5f8; --card: #ffffff; --surface: #f8f9fc; --text: #111827; --sub: #5b6474; --muted: #8a94a6;
+    --line: #e2e6ee; --line-strong: #cbd2df; --track: #eef1f6; --ink: #111827; --on-ink: #ffffff;
+    --accent: #2563eb; --accent-soft: #eff6ff;
+    --up: #e03131; --up-text: #c92a2a; --up-bg: #fff5f5;
+    --down: #1971c2; --down-text: #1864ab; --down-bg: #e7f5ff;
+    --dividend: #0ca678; --dividend-bg: #e6fcf5;
+    --sale: #7048e8; --sale-bg: #f3f0ff;
+    --benefit: #e67700; --benefit-bg: #fff9db;
+    --ok: #099268; --ok-bg: #e6fcf5; --warn: #d9480f; --warn-bg: #fff4e6;
+    --c1: #2563eb; --c2: #0ca678; --c3: #f59f00; --c4: #7048e8; --c5: #e64980; --c6: #0c8599; --c0: #94a3b8;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  /* 暗い表示：「自動」なら端末の設定に従い、「ダーク」なら常に。下の2か所は同じ値にする */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0c0f14; --card: #151921; --surface: #1c222d; --text: #f1f5f9; --sub: #94a3b8; --muted: #64748b;
+    --line: #262e3d; --line-strong: #374151; --track: #222936; --ink: #f1f5f9; --on-ink: #0f172a;
+    --accent: #3b82f6; --accent-soft: #172554;
+    --up: #f06565; --up-text: #fca5a5; --up-bg: #2c1519;
+    --down: #3898ec; --down-text: #93c5fd; --down-bg: #13233a;
+    --dividend: #20c997; --dividend-bg: #0f2922;
+    --sale: #9775fa; --sale-bg: #221a3a;
+    --benefit: #fcc419; --benefit-bg: #2b2110;
+    --ok: #38d9a9; --ok-bg: #0f2922; --warn: #ff922b; --warn-bg: #2e1c10;
+    --c1: #3b82f6; --c2: #20c997; --c3: #fcc419; --c4: #9775fa; --c5: #f06595; --c6: #22b8cf; --c0: #64748b;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0f14; --card: #151921; --surface: #1c222d; --text: #f1f5f9; --sub: #94a3b8; --muted: #64748b;
+      --line: #262e3d; --line-strong: #374151; --track: #222936; --ink: #f1f5f9; --on-ink: #0f172a;
+      --accent: #3b82f6; --accent-soft: #172554;
+      --up: #f06565; --up-text: #fca5a5; --up-bg: #2c1519;
+      --down: #3898ec; --down-text: #93c5fd; --down-bg: #13233a;
+      --dividend: #20c997; --dividend-bg: #0f2922;
+      --sale: #9775fa; --sale-bg: #221a3a;
+      --benefit: #fcc419; --benefit-bg: #2b2110;
+      --ok: #38d9a9; --ok-bg: #0f2922; --warn: #ff922b; --warn-bg: #2e1c10;
+      --c1: #3b82f6; --c2: #20c997; --c3: #fcc419; --c4: #9775fa; --c5: #f06595; --c6: #22b8cf; --c0: #64748b;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background-color: var(--bg); }
+  body {
+    margin: 0; background-color: var(--bg); color: var(--text);
+    font: 14.5px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%;
+  }
+  .ios-top-fix {
+    position: fixed; top: 0; left: 0; right: 0; height: 12px;
+    z-index: 2147483647; pointer-events: none;
+    background-color: var(--bg);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  main {
+    max-width: 1280px; margin: 0 auto;
+    padding: max(16px, calc(env(safe-area-inset-top) + 8px)) max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));
+  }
+  h1 { font-size: 1.18rem; font-weight: 750; letter-spacing: -0.01em; margin: 0; }
+  h2 { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  h3 { font-size: 0.88rem; font-weight: 700; margin: 0; }
+  p { margin: 0; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--down-text); text-decoration: none; }
+  :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+
+  .sub { color: var(--sub); font-size: 0.82rem; }
+  .muted { color: var(--muted); font-size: 0.78rem; }
+  .up { color: var(--up-text); }
+  .down { color: var(--down-text); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; min-width: 0; box-shadow: var(--shadow);
+  }
+  .surface-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+  }
+
+  /* Buttons & Badges */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 6px 14px; border: 1px solid var(--line-strong);
+    border-radius: 10px; background: var(--card); font-weight: 600; font-size: 0.88rem;
+  }
+  .btn:hover { background: var(--track); }
+  .btn.main { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+  .btn.main:hover { opacity: 0.9; }
+  label.btn { position: relative; cursor: pointer; }
+  label.btn:focus-within { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+  label.btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  select.btn { padding: 6px 10px; cursor: pointer; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+    border-radius: 999px; font-size: 0.75rem; font-weight: 650; line-height: 1.35; white-space: nowrap;
+  }
+  .badge.up { background: var(--up-bg); color: var(--up-text); }
+  .badge.down { background: var(--down-bg); color: var(--down-text); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.div { background: var(--dividend-bg); color: var(--dividend); }
+  .badge.sale { background: var(--sale-bg); color: var(--sale); }
+  .badge.neutral { background: var(--track); color: var(--sub); }
+
+  /* Header */
+  header.topbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 12px; }
+  .status-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex: 1 1 280px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  #message {
+    border-left: 4px solid var(--warn); background: var(--card);
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-weight: 500;
+  }
+  #message:empty { display: none; }
+  body.drop main { outline: 3px dashed var(--accent); outline-offset: -6px; border-radius: 14px; }
+
+  /* Empty State */
+  #empty { text-align: center; padding: 52px 20px; max-width: 660px; margin: 28px auto; }
+  #empty h2 { font-size: 1.15rem; margin-bottom: 10px; }
+  #empty .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 20px; text-align: left; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .tabs button {
+    min-height: 44px; padding: 8px 20px; border: 0; border-bottom: 2.5px solid transparent;
+    background: none; color: var(--sub); font-weight: 650; font-size: 0.92rem;
+  }
+  .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+  .tabs button:hover { color: var(--text); }
+
+  /* KPI Strip */
+  .kpis {
+    display: grid; grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+    gap: 10px; margin-bottom: 12px;
+  }
+  .kpi { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 14px 16px; }
+  .kpi .eyebrow { font-size: 0.77rem; font-weight: 650; color: var(--sub); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .kpi .val { font-size: 1.38rem; font-weight: 750; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+  .kpi.hero { border-color: var(--line-strong); }
+  .kpi.hero .val { font-size: 1.92rem; }
+  .kpi .foot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.8rem; color: var(--sub); }
+
+  /* Segmented Controls & Layout */
+  .seg {
+    display: inline-flex; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 9px; padding: 2px; gap: 2px;
+  }
+  .seg button {
+    border: 0; background: none; min-height: 30px; padding: 3px 10px;
+    border-radius: 7px; font-size: 0.8rem; font-weight: 650; color: var(--sub); white-space: nowrap;
+  }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+
+  .stack-v { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+  .controls-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--sub); margin-bottom: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { display: inline-block; width: 14px; height: 3.5px; border-radius: 2px; }
+  .legend i.box { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* Proportion Bars */
+  .hbar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--track); gap: 2px; margin: 8px 0; }
+  .hbar > span { display: block; height: 100%; min-width: 3px; }
+  .struct-items { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .struct-item {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-size: 0.81rem;
+  }
+  .struct-item i { width: 9px; height: 9px; border-radius: 2.5px; }
+
+  /* SVG Charts */
+  .chart { position: relative; touch-action: pan-y; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart text { fill: var(--sub); font-size: 11.5px; font-weight: 500; }
+  .chart text.end-label { font-weight: 700; font-size: 11.5px; }
+  .chart text.bar-val { font-weight: 650; font-size: 11px; fill: var(--text); }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart .zero { stroke: var(--line-strong); stroke-width: 1.4; }
+  .chart .cross { stroke: var(--sub); stroke-width: 1; stroke-dasharray: 3 3; }
+  .chart .hit { fill: transparent; cursor: crosshair; }
+  .chart .group.on .hl { fill: var(--track); }
+
+  /* Tables */
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.87rem; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th { color: var(--sub); font-weight: 650; font-size: 0.79rem; background: var(--surface); }
+  th.l, td.l { text-align: left; }
+  tr.prov td { color: var(--sub); }
+  tr.sum-row td { font-weight: 750; background: var(--surface); border-top: 2px solid var(--line-strong); }
+  .sticky th:first-child, .sticky td:first-child {
+    position: sticky; left: 0; background: var(--card); z-index: 1; box-shadow: 1px 0 0 var(--line);
+  }
+  .sticky thead th:first-child, .sticky tr.sum-row td:first-child { background: var(--surface); z-index: 2; }
+  .note-list { margin-top: 10px; display: grid; gap: 4px; }
+
+  .checks { list-style: none; margin: 0; padding: 0; }
+  .checks > li {
+    display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--line); align-items: start;
+  }
+  .checks > li:last-child { border: 0; }
+  .checks ul { margin: 5px 0 0; padding-left: 1.2em; color: var(--sub); font-size: 0.83rem; }
+  footer.foot { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .none { padding: 28px 12px; text-align: center; color: var(--sub); }
+  .btn.sm { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; border-radius: 8px; }
+  dialog {
+    width: min(620px, calc(100vw - 20px)); max-height: 780px;
+    border: 1px solid var(--line-strong); border-radius: 16px; background: var(--card);
+    color: var(--text); padding: 20px; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  }
+  dialog::backdrop { background: rgba(15, 23, 42, 0.52); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+
+  #tip {
+    position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--on-ink);
+    border-radius: 9px; padding: 8px 12px; font-size: 0.82rem; max-width: 320px;
+    white-space: pre-line; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  @media (max-width: 1024px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi.hero { grid-column: 1 / -1; }
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+    .tabs {
+      position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; margin: 0; gap: 0;
+      border: 0; border-top: 1px solid var(--line-strong); background: var(--card);
+      padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    .tabs button { flex: 1; min-height: 54px; padding: 4px; border-bottom: 0; border-top: 2.5px solid transparent; }
+    .tabs button[aria-selected="true"] { border-top-color: var(--accent); }
+    .actions { width: 100%; }
+    .actions .btn { flex: 1; }
+    .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi .val { font-size: 1.2rem; }
+    .kpi.hero .val { font-size: 1.68rem; }
+    .stack-table thead { display: none; }
+    .stack-table tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .stack-table td { display: flex; justify-content: space-between; gap: 14px; border: 0; padding: 3px 0; white-space: normal; }
+    .stack-table td::before { content: attr(data-label); color: var(--sub); font-weight: 500; flex: none; }
+    .stack-table td:first-child { font-weight: 700; }
+    .stack-table td:first-child::before { content: none; }
+  }
+</style>
+</head>
+<body>
+<div class="ios-top-fix" aria-hidden="true"></div>
+<main>
+  <header class="topbar">
+    <h1>投資成績</h1>
+    <div class="status-bar" id="status" hidden>
+      <span class="badge neutral" id="latest"></span>
+      <a class="badge" id="checkPill" href="#checks"></a>
+      <span class="sub" id="readAt"></span>
+    </div>
+    <div class="actions">
+      <button class="btn" id="syncBtn" type="button">🔑 自動同期</button>
+      <button class="btn main" id="refresh" type="button" hidden>最新にする</button>
+      <button class="btn" id="pick" type="button" hidden>ノートを開く</button>
+      <label class="btn" id="fileLabel">ノートを開く<input id="file" type="file" multiple></label>
+      <select class="btn" id="theme" aria-label="表示の明るさ">
+        <option value="auto">表示：自動</option>
+        <option value="light">表示：ライト</option>
+        <option value="dark">表示：ダーク</option>
+      </select>
+    </div>
+  </header>
+  <p id="message" role="alert"></p>
+
+  <section class="card" id="empty">
+    <h2>ノートを選ぶと、資産推移・対TOPIX超過・確定損益を可視化します</h2>
+    <p class="sub">iPhone等のブラウザでは「🔑 自動同期」に初回のみ同期キーを登録すると、以後は開くだけで最新データが自動復号・反映されます（「ノートを開く」やドラッグ＆ドロップでの読込にも対応）。</p>
+    <div style="margin-top:10px">
+      <button class="btn main" id="emptySyncBtn" type="button">🔑 自動同期キーを設定（初回のみ）</button>
+    </div>
+    <div class="steps">
+      <div class="surface-box">
+        <h3>1. 月次成績ノート</h3>
+        <p class="sub">口座別の月末残高推移、月次・年初来騰落率、対TOPIX超過幅（α）・月次勝率・最大DDを算出</p>
+      </div>
+      <div class="surface-box">
+        <h3>2. 年次成績ノート</h3>
+        <p class="sub">譲渡損益＋受取配当の積み上げ確定損益、保有証券 vs 買付余力の年末構成、回収率を集計</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <nav class="tabs" role="tablist" aria-label="画面の切り替え">
+      <button role="tab" type="button" id="tab-summary" data-tab="summary" aria-controls="panel-summary">概要</button>
+      <button role="tab" type="button" id="tab-monthly" data-tab="monthly" aria-controls="panel-monthly">月次・対TOPIX</button>
+      <button role="tab" type="button" id="tab-annual" data-tab="annual" aria-controls="panel-annual">年次・確定損益</button>
+    </nav>
+
+    <div id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
+      <section class="kpis" id="kpis" aria-label="最新の成績"></section>
+      <div class="stack-v">
+        <section class="card" id="assetChart"></section>
+        <div class="grid-2">
+          <section class="card" id="accountMixCard"></section>
+          <section class="card" id="riskRealizedCard"></section>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly">
+      <div class="stack-v">
+        <div class="card" style="padding:10px 14px">
+          <div class="head" style="margin:0">
+            <div class="controls-bar">
+              <span class="sub" style="font-weight:650">対象期間：</span>
+              <div id="yearSelector"></div>
+            </div>
+            <span class="sub">※ 増減率は入出金を含む口座残高の変化率（▲印は単月±25%超の入出金影響推定月）</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <section class="card" id="monthBars"></section>
+          <section class="card" id="ytdChart"></section>
+        </div>
+        <section class="card" id="monthTable"></section>
+      </div>
+    </div>
+
+    <div id="panel-annual" role="tabpanel" aria-labelledby="tab-annual">
+      <div class="stack-v">
+        <div class="grid-2">
+          <section class="card" id="realizedChart"></section>
+          <section class="card" id="yearEndChart"></section>
+        </div>
+        <section class="card" id="yearTable"></section>
+        <section class="card" id="checks"></section>
+      </div>
+      <footer class="foot">
+        <p class="sub">すべての計算・AES-256-GCM復号は端末内で行われます。増減率は入出金を含む口座残高の変化率です。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="syncCfgBtn" type="button">🔑 自動同期設定</button>
+          <button class="btn" id="clear" type="button">この端末に保存した内容を消す</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+</main>
+<dialog id="syncDlg"></dialog>
+<div id="tip" hidden></div>
+
+<script id="core">
+// ===== 読み取り・計算・検算（画面に触れない純粋関数） =====
+const clean = s => (s ?? '').replace(/\*\*/g, '').trim();
+
+function num(cell) {
+  const m = clean(cell).match(/^([+\-−▲])?\s*[¥￥]?\s*([+\-−▲])?(\d[\d,]*(?:\.\d+)?)/);
+  if (!m) return null;
+  const v = Number(m[3].replace(/,/g, ''));
+  return /[-−▲]/.test((m[1] || '') + (m[2] || '')) ? -v : v;
+}
+
+function splitRow(line) {
+  return line.trim().replace(/\\\|/g, '\u0000').replace(/^\||\|$/g, '').split('|').map(c => c.replace(/\u0000/g, '|').trim());
+}
+
+// 表を位置のまま読む（同じ名前の列が金額と率で2回出るため）
+function rawTables(text) {
+  const tables = [];
+  let t = null;
+  for (const line of text.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    if (!line.trim().startsWith('|')) { t = null; continue; }
+    const cells = splitRow(line).map(clean);
+    if (!t) { t = { header: cells, rows: [] }; tables.push(t); continue; }
+    if (cells.every(c => /^:?-+:?$/.test(c))) continue;
+    t.rows.push(cells);
+  }
+  return tables;
+}
+const notesOf = text => text.split(/\r?\n/).filter(l => /^※/.test(l.trim())).map(l => l.trim());
+
+const isMonthly = text => rawTables(text).some(t => /^\d{4}年$/.test(t.header[0]) && t.header.includes('合計'));
+const isAnnual = text => rawTables(text).some(t => t.header[0] === '名前' && t.header.includes('トータル資産'));
+
+// ----- 月次 -----
+function parseMonthly(text) {
+  const accounts = [], months = [];
+  for (const t of rawTables(text)) {
+    if (!/^\d{4}年$/.test(t.header[0])) continue;
+    const ti = t.header.indexOf('合計');
+    if (ti < 0) continue;
+    const names = t.header.slice(1, ti);
+    for (const n of names) if (!accounts.includes(n)) accounts.push(n);
+    const col = (name, from = 0) => { const i = t.header.indexOf(name, from); return i < 0 ? null : i; };
+    const px = col('TOPIX');
+    const rateCols = names.map(n => col(n, ti + 1));
+    const [m1, y1, tm, ty] = ['月次', '年次', 'TOPIX(月次)', 'TOPIX(年次)'].map(n => col(n));
+    for (const r of t.rows) {
+      const m = r[0].match(/^(\d{4})年(\d{1,2})月(末)?(.*)$/);
+      if (!m) continue;
+      const year = +m[1], month = +m[2];
+      const at = i => (i == null ? null : num(r[i]));
+      months.push({
+        key: year + '-' + String(month).padStart(2, '0'), year, month, label: r[0],
+        provisional: /暫定/.test(m[4]), asOf: (m[4].match(/（([^）]*?)時点/) || [])[1] || null,
+        values: Object.fromEntries(names.map((n, i) => [n, at(i + 1)])),
+        total: at(ti), topix: at(px),
+        noted: { accounts: Object.fromEntries(names.map((n, i) => [n, at(rateCols[i])])), total: at(m1), ytd: at(y1), topix: at(tm), topixYtd: at(ty) },
+      });
+    }
+  }
+  if (!months.length) throw new Error('月次の表（1列目が「YYYY年」）が見つかりません');
+  months.sort((a, b) => a.key.localeCompare(b.key));
+  return { accounts, months, notes: notesOf(text) };
+}
+
+const prevKey = (y, m) => (m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0'));
+const change = (a, b) => (a == null || !b ? null : a / b - 1);
+
+// 前月比・年初来・対TOPIX超過・指数化（起点=100）・入出金ジャンプ検知を計算する
+function computeMonthly(data) {
+  const byKey = new Map(data.months.map(m => [m.key, m]));
+  const first = data.months[0] || null;
+  return data.months.map(m => {
+    const p = byKey.get(prevKey(m.year, m.month)), base = byKey.get((m.year - 1) + '-12');
+    const rate = p ? change(m.total, p.total) : null;
+    const accountRates = Object.fromEntries(data.accounts.map(a => [a, p ? change(m.values[a], p.values[a]) : null]));
+    const ytd = base ? change(m.total, base.total) : null;
+    const topixRate = p ? change(m.topix, p.topix) : null;
+    const topixYtd = base ? change(m.topix, base.topix) : null;
+    const alpha = rate != null && topixRate != null ? rate - topixRate : null;
+    const alphaYtd = ytd != null && topixYtd != null ? ytd - topixYtd : null;
+    const capitalFlowFlag = Object.values(accountRates).some(r => r != null && Math.abs(r) >= 0.25);
+    return {
+      ...m, prev: p || null, base: base || null,
+      rate, accountRates, ytd, topixRate, topixYtd, alpha, alphaYtd,
+      gainMonth: p && m.total != null && p.total != null ? m.total - p.total : null,
+      gainYtd: base && m.total != null ? m.total - base.total : null,
+      indexMe: first && first.total && m.total != null ? (m.total / first.total) * 100 : null,
+      indexTopix: first && first.topix && m.topix != null ? (m.topix / first.topix) * 100 : null,
+      capitalFlowFlag,
+    };
+  });
+}
+
+// ----- 年次 -----
+function parseAnnual(text) {
+  const t = rawTables(text).find(x => x.header[0] === '名前' && x.header.includes('トータル資産'));
+  if (!t) throw new Error('年次の表（1列目が「名前」、「トータル資産」の列）が見つかりません');
+  const notes = notesOf(text);
+  const accounts = [];
+  const cols = t.header.map(h => { const m = h.match(/^(.+?)[:：](.+)$/); if (m && !accounts.includes(m[1])) accounts.push(m[1]); return m ? [m[1], m[2]] : null; });
+  const ix = name => t.header.indexOf(name);
+  const readRow = r => {
+    const byAccount = Object.fromEntries(accounts.map(a => [a, {}]));
+    cols.forEach((c, i) => { if (c) byAccount[c[0]][c[1]] = num(r[i]); });
+    const at = name => (ix(name) < 0 ? null : num(r[ix(name)]));
+    return { label: r[0], total: at('トータル資産'), dividend: at('年間配当'), realized: at('確定損益'), recovery: at('回収率'), byAccount };
+  };
+  const years = [];
+  let sum = null;
+  for (const r of t.rows) {
+    const m = r[0].match(/^(\d{4})年/);
+    if (m) years.push({ ...readRow(r), year: +m[1], partial: notes.some(n => n.includes(m[1] + '年末の行は年途中')) });
+    else if (/合計/.test(r[0])) sum = readRow(r);
+  }
+  years.sort((a, b) => a.year - b.year);
+  return { accounts, years, sum, notes };
+}
+
+const add = (list, f) => list.reduce((s, x) => s + (f(x) ?? 0), 0);
+const kindSum = (y, kind) => add(Object.values(y.byAccount), a => a[kind]);
+
+// 全期間の勝率・最大ドローダウン・確定損益累計などを集計する
+function computePerformanceStats(rows, annual) {
+  const out = {
+    sinceStartGain: null, sinceStartRate: null, sinceStartTopix: null,
+    winMonths: 0, comparedMonths: 0, winRate: null,
+    maxDD: 0, maxDDPeriod: null, topixMaxDD: 0,
+    flowMonths: [],
+    cumSale: null, cumDiv: null, cumRealized: null, latestDividendPlan: null,
+  };
+  if (rows && rows.length) {
+    const first = rows[0], last = rows[rows.length - 1];
+    if (first.total && last.total != null) {
+      out.sinceStartGain = last.total - first.total;
+      out.sinceStartRate = last.total / first.total - 1;
+    }
+    if (first.topix && last.topix != null) out.sinceStartTopix = last.topix / first.topix - 1;
+
+    const comp = rows.filter(m => m.alpha != null);
+    out.comparedMonths = comp.length;
+    out.winMonths = comp.filter(m => m.alpha > 0).length;
+    out.winRate = comp.length ? out.winMonths / comp.length : null;
+    out.flowMonths = rows.filter(m => m.capitalFlowFlag).map(m => m.key);
+
+    let peak = -Infinity, peakLabel = '';
+    for (const m of rows) {
+      if (m.total == null) continue;
+      if (m.total > peak) { peak = m.total; peakLabel = m.key; }
+      const dd = peak > 0 ? m.total / peak - 1 : 0;
+      if (dd < out.maxDD) { out.maxDD = dd; out.maxDDPeriod = peakLabel + ' → ' + m.key; }
+    }
+    let tPeak = -Infinity;
+    for (const m of rows) {
+      if (m.topix == null) continue;
+      if (m.topix > tPeak) tPeak = m.topix;
+      const dd = tPeak > 0 ? m.topix / tPeak - 1 : 0;
+      if (dd < out.topixMaxDD) out.topixMaxDD = dd;
+    }
+  }
+  if (annual && annual.years.length) {
+    out.cumSale = add(annual.years, y => kindSum(y, '譲渡損益'));
+    out.cumDiv = add(annual.years, y => kindSum(y, '配当'));
+    out.cumRealized = annual.sum?.realized ?? add(annual.years, y => y.realized);
+    const lastY = annual.years[annual.years.length - 1];
+    out.latestDividendPlan = lastY?.dividend ?? null;
+  }
+  return out;
+}
+
+// ----- 検算（ノートは直さない） -----
+function runChecks(monthly, annual) {
+  const out = [];
+  const check = (title, fn) => { const bad = []; fn(bad); out.push({ title, bad }); };
+  const ptDiff = (calc, noted) => calc != null && noted != null && Math.abs(calc * 100 - noted) >= 0.15;
+  const fmtPct = v => (v * 100).toFixed(2) + '%';
+  if (monthly) {
+    const rows = computeMonthly(monthly);
+    check('月次：口座の金額の和が合計と一致', bad => {
+      for (const m of rows) {
+        const s = add(monthly.accounts, a => m.values[a]);
+        if (m.total == null) bad.push(m.label + '：合計を読めません');
+        else if (Math.abs(s - m.total) > 1) bad.push(m.label + '：口座の和 ' + s.toLocaleString('ja-JP') + ' ≠ 合計 ' + m.total.toLocaleString('ja-JP'));
+      }
+    });
+    check('月次：ノートの増減率が金額からの計算と合う（0.15ポイント未満）', bad => {
+      for (const m of rows) {
+        const pairs = [['合計の月次', m.rate, m.noted.total], ['合計の年次', m.ytd, m.noted.ytd], ['TOPIXの月次', m.topixRate, m.noted.topix], ['TOPIXの年次', m.topixYtd, m.noted.topixYtd],
+          ...monthly.accounts.map(a => [a, m.accountRates[a], m.noted.accounts[a]])];
+        for (const [name, calc, noted] of pairs) if (ptDiff(calc, noted)) bad.push(m.label + ' ' + name + '：ノート ' + noted + '%、計算 ' + fmtPct(calc));
+      }
+    });
+    check('月次：月の抜けがない', bad => {
+      for (const m of rows.slice(1)) if (!m.prev) bad.push(m.label + '：前の月の行がありません');
+    });
+  }
+  if (annual) {
+    check('年次：トータル資産＝各口座の保有証券＋余力', bad => {
+      for (const y of annual.years) {
+        const s = kindSum(y, '保有証券') + kindSum(y, '余力');
+        if (y.total != null && Math.abs(s - y.total) > 1) bad.push(y.label + '：和 ' + s.toLocaleString('ja-JP') + ' ≠ ' + y.total.toLocaleString('ja-JP'));
+      }
+    });
+    check('年次：確定損益＝各口座の譲渡損益＋配当、回収率＝確定損益÷トータル資産', bad => {
+      for (const y of annual.years) {
+        const s = kindSum(y, '譲渡損益') + kindSum(y, '配当');
+        if (y.realized != null && Math.abs(s - y.realized) > 1) bad.push(y.label + '：確定損益の和 ' + s.toLocaleString('ja-JP') + ' ≠ ' + y.realized.toLocaleString('ja-JP'));
+        if (y.recovery != null && y.total) {
+          const r = y.realized / y.total * 100;
+          if (Math.abs(r - y.recovery) >= 0.01) bad.push(y.label + '：回収率 ノート ' + y.recovery + '%、計算 ' + r.toFixed(2) + '%');
+        }
+      }
+      if (annual.sum) {
+        for (const a of annual.accounts) for (const k of ['譲渡損益', '配当']) {
+          const s = add(annual.years, y => y.byAccount[a][k]), n = annual.sum.byAccount[a][k];
+          if (n != null && Math.abs(s - n) > 1) bad.push('合計の行 ' + a + ':' + k + '：年の和 ' + s.toLocaleString('ja-JP') + ' ≠ ' + n.toLocaleString('ja-JP'));
+        }
+        const s = add(annual.years, y => y.realized);
+        if (annual.sum.realized != null && Math.abs(s - annual.sum.realized) > 1) bad.push('合計の行 確定損益：年の和 ' + s.toLocaleString('ja-JP') + ' ≠ ' + annual.sum.realized.toLocaleString('ja-JP'));
+      }
+    });
+  }
+  if (monthly && annual) {
+    check('年次のトータル資産と、月次の12月末の合計が一致', bad => {
+      for (const y of annual.years) {
+        const dec = monthly.months.find(m => m.key === y.year + '-12' && !m.provisional);
+        if (dec && y.total != null && dec.total != null && Math.abs(dec.total - y.total) > 1) bad.push(y.label + '：年次 ' + y.total.toLocaleString('ja-JP') + '、月次 ' + dec.total.toLocaleString('ja-JP') + '（差 ' + (y.total - dec.total).toLocaleString('ja-JP') + '）');
+      }
+    });
+  }
+  return out;
+}
+
+// 目盛り：きりのよい間隔で4〜6本
+function ticks(min, max, n = 5) {
+  if (min === max) { min -= 1; max += 1; }
+  const raw = (max - min) / n, p = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(k => k * p).find(s => s >= raw);
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  const out = [];
+  for (let v = lo; v <= hi + step / 2; v += step) out.push(Math.round(v / step) * step);
+  return out;
+}
+
+function parseSyncKey(input) {
+  const raw = String(input ?? '').trim();
+  if (!raw) return null;
+  const m = raw.match(/(?:syncKey|key)=([A-Za-z0-9_\-+/=]+)/);
+  const token = (m ? m[1] : raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  if (!/^[A-Za-z0-9_-]{42,45}$/.test(token)) return null;
+  const pad = '='.repeat((4 - (token.length % 4)) % 4);
+  let bin;
+  try { bin = atob(token.replace(/-/g, '+').replace(/_/g, '/') + pad); } catch { return null; }
+  if (bin.length !== 32) return null;
+  const bytes = new Uint8Array(32);
+  for (let i = 0; i < 32; i++) bytes[i] = bin.charCodeAt(i);
+  return { keyStr: token, bytes };
+}
+
+async function decryptSyncBundle(arrayBuffer, keyInput, appId) {
+  const parsed = parseSyncKey(keyInput);
+  if (!parsed) throw new Error('同期キーの形式が正しくありません（256bitキーまたはペアリングURLを入力してください）');
+  const buf = arrayBuffer instanceof Uint8Array ? arrayBuffer : new Uint8Array(arrayBuffer);
+  if (buf.byteLength < 36 || buf[0] !== 0x59 || buf[1] !== 0x53 || buf[2] !== 0x30 || buf[3] !== 0x31) {
+    throw new Error('暗号化バンドルのヘッダーが不正です');
+  }
+  const iv = buf.slice(4, 16);
+  const ct = buf.slice(16);
+  const aad = new TextEncoder().encode('YS01:' + appId);
+  const cryptoKey = await crypto.subtle.importKey('raw', parsed.bytes, { name: 'AES-GCM' }, false, ['decrypt']);
+  let plainBuf;
+  try {
+    plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: aad }, cryptoKey, ct);
+  } catch {
+    throw new Error('復号に失敗しました（同期キーが異なるかデータが破損しています）');
+  }
+  const plain = new Uint8Array(plainBuf);
+  const gzLen = new DataView(plain.buffer, plain.byteOffset, 4).getUint32(0, false);
+  if (gzLen <= 0 || 4 + gzLen > plain.byteLength) throw new Error('圧縮フレーム長が不正です');
+  const gzSlice = plain.slice(4, 4 + gzLen);
+  const jsonText = await new Response(new Blob([gzSlice]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  const obj = JSON.parse(jsonText);
+  if (!obj || obj.app !== appId || typeof obj.notes !== 'object') throw new Error('アプリ識別子が一致しません');
+  return obj;
+}
+</script>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const P = 'performance-dashboard:';
+  const KEYS = { monthly: P + 'monthly', annual: P + 'annual' };
+  const VIEW = P + 'view';
+  const canPick = typeof window.showOpenFilePicker === 'function';
+  const handles = {};
+  const data = { monthly: null, annual: null }, readAt = {};
+  const view = {
+    tab: 'summary', theme: 'auto', year: 0,
+    assetMode: 'stacked', // 'stacked' | 'lines' | 'indexed'
+    monthBarMode: 'compare', // 'compare' | 'alpha'
+    clipFlow: true,
+    monthTableMode: 'rate', // 'rate' | 'balance'
+    yearEndMode: 'account', // 'account' | 'invested'
+  };
+  const TABS = ['summary', 'monthly', 'annual'];
+  const THEMES = ['auto', 'light', 'dark'];
+  const SVG = 'http://www.w3.org/2000/svg';
+  const ACC = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+
+  // ----- DOM 部品（文字列HTML注入を使わず安全に要素を生成） -----
+  function el(tag, props = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null) continue;
+      if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else if (v !== '') e.setAttribute(k, v);
+    }
+    e.append(...kids.flat().filter(x => x != null));
+    return e;
+  }
+  function svg(tag, attrs = {}, ...kids) {
+    const e = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, v);
+    e.append(...kids.flat().filter(x => x != null));
+    return e;
+  }
+  const yen = v => (v == null ? '—' : '¥' + Math.round(v).toLocaleString('ja-JP'));
+  const mark = v => (v > 0 ? '+' : v < 0 ? '−' : '');
+  const signed = v => (v == null ? '—' : mark(Math.round(v)) + '¥' + Math.abs(Math.round(v)).toLocaleString('ja-JP'));
+  const signedPct = (v, d = 1) => (v == null ? '—' : mark(Number((v * 100).toFixed(d))) + Math.abs(v * 100).toFixed(d) + '%');
+  const signedPt = (v, d = 1) => (v == null ? '—' : mark(Number((v * 100).toFixed(d))) + Math.abs(v * 100).toFixed(d) + 'pt');
+  const pct = (v, d = 1) => (v == null ? '—' : (v * 100).toFixed(d) + '%');
+  const man = v => (v == null ? '—' : Math.abs(v) >= 1e8 ? (v / 1e8).toLocaleString('ja-JP', { maximumFractionDigits: 2 }) + '億' : Math.round(v / 1e4).toLocaleString('ja-JP') + '万');
+  const tone = v => (v > 0 ? 'up' : v < 0 ? 'down' : '');
+  const say = text => { $('message').textContent = text; };
+  const pressed = on => String(!!on);
+  const saveView = () => { try { localStorage.setItem(VIEW, JSON.stringify(view)); } catch { /* 続行 */ } };
+  const cardHead = (text, side = null) => el('div', { class: 'head' }, el('h2', {}, text), typeof side === 'string' ? el('span', { class: 'sub' }, side) : side);
+  const shortMonth = m => String(m.year).slice(2) + '/' + m.month;
+  const monthName = m => m.year + '年' + m.month + '月' + (m.provisional ? '（' + (m.asOf ? m.asOf + '時点・' : '') + '暫定）' : '末');
+
+  function segControl(options, current, onSelect, label) {
+    return el('div', { class: 'seg', role: 'group', 'aria-label': label },
+      options.map(([val, text]) => el('button', { type: 'button', 'aria-pressed': pressed(current === val), onclick: () => onSelect(val) }, text)));
+  }
+
+  // ----- Tooltip -----
+  const tip = $('tip');
+  const hideTip = () => { tip.hidden = true; };
+  function showTip(text, x, y) {
+    tip.textContent = text; tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = (y + 18 + tip.offsetHeight > innerHeight ? y - tip.offsetHeight - 10 : y + 18) + 'px';
+  }
+  addEventListener('scroll', hideTip, { passive: true });
+
+  function legend(items, box = false) {
+    return el('div', { class: 'legend' }, items.map(s => {
+      const i = el('i', { class: box ? 'box' : '' });
+      i.style.background = 'var(--' + s.color + ')';
+      return el('span', {}, i, s.name);
+    }));
+  }
+
+  // ----- SVG Chart 1: 折れ線／積み上げ面チャート（右端値ラベル・入出金マーク・暫定白抜き点対応） -----
+  function lineOrAreaChart(box, { labels, series, stackedAreas = null, yfmt, endFmt = null, tipOf, zero = false, hollow = [], markers = [], height = 270 }) {
+    const W = Math.max(300, (box.clientWidth || 600) - 32);
+    const R = endFmt ? 56 : 16, L = 54, T = 14, B = 28, H = height;
+    const allVals = [
+      ...series.flatMap(s => s.values),
+      ...(stackedAreas ? labels.map((_, i) => add(stackedAreas, a => a.values[i])) : []),
+    ].filter(v => v != null);
+    if (!allVals.length) return el('p', { class: 'none' }, 'データがありません');
+
+    const ys = ticks(Math.min(...allVals, ...(zero || stackedAreas ? [0] : [])), Math.max(...allVals, ...(zero ? [0] : [])), 4);
+    const y0 = ys[0], y1 = ys[ys.length - 1];
+    const n = labels.length;
+    const x = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1));
+    const y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+
+    const g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': '推移グラフ' });
+    for (const v of ys) {
+      g.append(
+        svg('line', { class: v === 0 && (zero || stackedAreas) ? 'zero' : 'grid', x1: L, x2: W - R, y1: y(v), y2: y(v) }),
+        svg('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, yfmt(v))
+      );
+    }
+    const every = Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 48)));
+    labels.forEach((lab, i) => {
+      if ((n - 1 - i) % every === 0) {
+        g.append(svg('text', { x: x(i), y: H - 6, 'text-anchor': i === n - 1 && n > 1 && !endFmt ? 'end' : i === 0 && n > 1 ? 'start' : 'middle' }, lab));
+      }
+    });
+
+    // 積み上げ面（stackedAreas 指定時）
+    if (stackedAreas && n > 1) {
+      const cum = Array(n).fill(0);
+      for (const area of stackedAreas) {
+        const lower = [...cum];
+        const upper = area.values.map((v, i) => { cum[i] += v ?? 0; return cum[i]; });
+        let topPath = '', botPath = '';
+        upper.forEach((v, i) => { topPath += (i === 0 ? 'M' : 'L') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+        for (let i = n - 1; i >= 0; i--) botPath += 'L' + x(i).toFixed(1) + ' ' + y(lower[i]).toFixed(1);
+        g.append(svg('path', { d: topPath + botPath + 'Z', fill: 'var(--' + area.color + ')', opacity: '0.22' }));
+        g.append(svg('path', { d: topPath, fill: 'none', stroke: 'var(--' + area.color + ')', 'stroke-width': 1.5, opacity: '0.8' }));
+      }
+    }
+
+    // 主系列の折れ線
+    const placedLabels = [];
+    for (const s of series) {
+      let d = '', pen = false, lastIdx = -1;
+      s.values.forEach((v, i) => {
+        if (v == null) { pen = false; return; }
+        d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1);
+        pen = true; lastIdx = i;
+      });
+      if (s.fill && !stackedAreas && lastIdx >= 1) {
+        const firstIdx = s.values.findIndex(v => v != null);
+        const baseV = Math.max(y0, Math.min(y1, 0));
+        g.append(svg('path', {
+          d: d + 'L' + x(lastIdx).toFixed(1) + ' ' + y(baseV).toFixed(1) + 'L' + x(firstIdx).toFixed(1) + ' ' + y(baseV).toFixed(1) + 'Z',
+          fill: 'var(--' + s.color + ')', opacity: '0.1',
+        }));
+      }
+      g.append(svg('path', {
+        d, fill: 'none', stroke: 'var(--' + s.color + ')',
+        'stroke-width': s.bold ? 2.6 : 1.9,
+        'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+        'stroke-dasharray': s.dash ? '5 4' : null,
+      }));
+      s.values.forEach((v, i) => {
+        if (v == null) return;
+        const isLast = i === lastIdx;
+        if (hollow[i]) g.append(svg('circle', { cx: x(i), cy: y(v), r: 4.2, fill: 'var(--card)', stroke: 'var(--' + s.color + ')', 'stroke-width': 2.2 }));
+        else if (isLast || n <= 14) g.append(svg('circle', { cx: x(i), cy: y(v), r: isLast ? 4 : 2.8, fill: 'var(--' + s.color + ')', stroke: 'var(--card)', 'stroke-width': 1.4 }));
+      });
+      if (endFmt && lastIdx >= 0) {
+        let ly = y(s.values[lastIdx]) + 4;
+        for (const prevY of placedLabels) if (Math.abs(ly - prevY) < 13) ly = ly >= prevY ? prevY + 13 : prevY - 13;
+        placedLabels.push(ly);
+        g.append(svg('text', { class: 'end-label', x: x(lastIdx) + 7, y: ly, style: 'fill:var(--' + s.color + ')' }, endFmt(s.values[lastIdx])));
+      }
+    }
+
+    // 入出金ジャンプマーカー
+    markers.forEach((flag, i) => {
+      if (!flag) return;
+      g.append(svg('text', { x: x(i), y: T + 10, 'text-anchor': 'middle', style: 'fill:var(--warn);font-size:10px;font-weight:700' }, '▲入出金'));
+    });
+
+    const cross = svg('line', { class: 'cross', y1: T, y2: H - B, visibility: 'hidden' });
+    const hit = svg('rect', { class: 'hit', x: L - 8, y: T, width: W - L - R + 16, height: H - T - B });
+    g.append(cross, hit);
+    const at = e => {
+      const r = g.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+      const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
+      showTip(tipOf(i), e.clientX, e.clientY);
+    };
+    hit.addEventListener('pointermove', at);
+    hit.addEventListener('pointerdown', at);
+    hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+    return el('div', { class: 'chart' }, g);
+  }
+
+  // ----- SVG Chart 2: 並立縦棒／単一超過バー（外れ値クリップ上限オプション対応） -----
+  function barPath(x, yBase, yEnd, w) {
+    const r = Math.min(3.5, w / 2, Math.abs(yEnd - yBase));
+    if (yEnd <= yBase) return `M${x} ${yBase}V${yEnd + r}Q${x} ${yEnd} ${x + r} ${yEnd}H${x + w - r}Q${x + w} ${yEnd} ${x + w} ${yEnd + r}V${yBase}Z`;
+    return `M${x} ${yBase}V${yEnd - r}Q${x} ${yEnd} ${x + r} ${yEnd}H${x + w - r}Q${x + w} ${yEnd} ${x + w} ${yEnd - r}V${yBase}Z`;
+  }
+
+  function groupedBarChart(box, { labels, series, yfmt, tipOf, clipAbs = null, colorBySign = false, markers = [], height = 245 }) {
+    const W = Math.max(290, (box.clientWidth || 520) - 32), H = height, L = 52, R = 10, T = 18, B = 28;
+    const rawVals = series.flatMap(s => s.values).filter(v => v != null);
+    if (!rawVals.length) return el('p', { class: 'none' }, 'データがありません');
+    const clamp = v => (clipAbs && Math.abs(v) > clipAbs ? Math.sign(v) * clipAbs : v);
+    const vals = rawVals.map(clamp);
+    const ys = ticks(Math.min(0, ...vals), Math.max(0, ...vals), 4);
+    const y0 = ys[0], y1 = ys[ys.length - 1], y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+    const n = labels.length, gw = (W - L - R) / n;
+    const bw = Math.max(3, Math.min(24, (gw * 0.74 - 2 * (series.length - 1)) / series.length));
+
+    const g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': '月別比較グラフ' });
+    for (const v of ys) {
+      g.append(
+        svg('line', { class: v === 0 ? 'zero' : 'grid', x1: L, x2: W - R, y1: y(v), y2: y(v) }),
+        svg('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, yfmt(v))
+      );
+    }
+    const every = Math.ceil(n / Math.max(2, Math.floor((W - L - R) / 34)));
+    labels.forEach((lab, i) => {
+      const left = L + i * gw, inner = series.length * bw + 2 * (series.length - 1);
+      const grp = svg('g', { class: 'group' },
+        svg('rect', { class: 'hl', x: left + 1, y: T, width: Math.max(2, gw - 2), height: H - T - B, rx: 4, fill: 'transparent' }));
+      let clippedHere = false;
+      series.forEach((s, k) => {
+        const rawV = s.values[i];
+        if (rawV == null) return;
+        const v = clamp(rawV);
+        if (v !== rawV) clippedHere = true;
+        const bx = left + (gw - inner) / 2 + k * (bw + 2);
+        const col = colorBySign ? (rawV >= 0 ? 'up' : 'down') : s.color;
+        grp.append(svg('path', { d: barPath(bx, y(0), y(v), bw), fill: 'var(--' + col + ')', opacity: s.faint && s.faint[i] ? '0.48' : null }));
+      });
+      if (clippedHere || markers[i]) {
+        grp.append(svg('text', { x: left + gw / 2, y: T - 3, 'text-anchor': 'middle', style: 'fill:var(--warn);font-size:10px;font-weight:700' }, clippedHere ? '▲上限超' : '▲'));
+      }
+      if ((n - 1 - i) % every === 0) grp.append(svg('text', { x: left + gw / 2, y: H - 6, 'text-anchor': 'middle' }, lab));
+      const hit = svg('rect', { class: 'hit', x: left, y: T, width: gw, height: H - T - B });
+      const on = e => { grp.classList.add('on'); showTip(tipOf(i), e.clientX, e.clientY); };
+      hit.addEventListener('pointermove', on);
+      hit.addEventListener('pointerdown', on);
+      hit.addEventListener('pointerleave', () => { grp.classList.remove('on'); hideTip(); });
+      grp.append(hit);
+      g.append(grp);
+    });
+    return el('div', { class: 'chart' }, g);
+  }
+
+  // ----- SVG Chart 3: 積み上げ縦棒グラフ（年次の確定損益・年末資産構成用、合計ラベル付き！） -----
+  function stackedBarChart(box, { labels, series, totalsText, yfmt, tipOf, faint = [], height = 250 }) {
+    const W = Math.max(290, (box.clientWidth || 520) - 32), H = height, L = 54, R = 12, T = 22, B = 28;
+    const n = labels.length;
+    if (!n) return el('p', { class: 'none' }, 'データがありません');
+    const posSums = labels.map((_, i) => add(series, s => Math.max(0, s.values[i] ?? 0)));
+    const negSums = labels.map((_, i) => add(series, s => Math.min(0, s.values[i] ?? 0)));
+    const ys = ticks(Math.min(0, ...negSums), Math.max(1, ...posSums), 4);
+    const y0 = ys[0], y1 = ys[ys.length - 1], y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+    const gw = (W - L - R) / n, bw = Math.max(16, Math.min(54, gw * 0.56));
+
+    const g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, height: H, role: 'img', 'aria-label': '積み上げ棒グラフ' });
+    for (const v of ys) {
+      g.append(
+        svg('line', { class: v === 0 ? 'zero' : 'grid', x1: L, x2: W - R, y1: y(v), y2: y(v) }),
+        svg('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }, yfmt(v))
+      );
+    }
+    labels.forEach((lab, i) => {
+      const left = L + i * gw, bx = left + (gw - bw) / 2;
+      const grp = svg('g', { class: 'group' },
+        svg('rect', { class: 'hl', x: left + 2, y: T, width: Math.max(2, gw - 4), height: H - T - B, rx: 6, fill: 'transparent' }));
+      let posAcc = 0, negAcc = 0;
+      for (const s of series) {
+        const v = s.values[i] ?? 0;
+        if (!v) continue;
+        if (v > 0) {
+          const yBot = y(posAcc), yTop = y(posAcc + v);
+          grp.append(svg('rect', {
+            x: bx, y: yTop, width: bw, height: Math.max(1, yBot - yTop), rx: 2,
+            fill: 'var(--' + s.color + ')', opacity: faint[i] ? '0.52' : null,
+          }));
+          posAcc += v;
+        } else {
+          const yTop = y(negAcc), yBot = y(negAcc + v);
+          grp.append(svg('rect', {
+            x: bx, y: yTop, width: bw, height: Math.max(1, yBot - yTop), rx: 2,
+            fill: 'var(--down)', opacity: faint[i] ? '0.52' : null,
+          }));
+          negAcc += v;
+        }
+      }
+      if (totalsText && totalsText[i]) {
+        grp.append(svg('text', { class: 'bar-val', x: left + gw / 2, y: Math.max(12, y(posAcc) - 6), 'text-anchor': 'middle' }, totalsText[i]));
+      }
+      grp.append(svg('text', { x: left + gw / 2, y: H - 6, 'text-anchor': 'middle' }, lab));
+      const hit = svg('rect', { class: 'hit', x: left, y: T, width: gw, height: H - T - B });
+      const on = e => { grp.classList.add('on'); showTip(tipOf(i), e.clientX, e.clientY); };
+      hit.addEventListener('pointermove', on);
+      hit.addEventListener('pointerdown', on);
+      hit.addEventListener('pointerleave', () => { grp.classList.remove('on'); hideTip(); });
+      grp.append(hit);
+      g.append(grp);
+    });
+    return el('div', { class: 'chart' }, g);
+  }
+
+  function dataTable(head, rows, cls = 'stack-table') {
+    return el('div', { class: 'scroll' }, el('table', { class: cls },
+      el('thead', {}, el('tr', {}, head.map(([label, c = '']) => el('th', { class: c, scope: 'col' }, label)))),
+      el('tbody', {}, rows.map(r => el('tr', { class: r.cls || '' }, r.cells.map((c, i) => {
+        const [v, color] = Array.isArray(c) ? c : [c, ''];
+        return el('td', { class: [head[i][1] || '', color].join(' ').trim(), 'data-label': head[i][0] },
+          typeof v === 'object' && v !== null ? v : el('span', {}, v));
+      }))))));
+  }
+
+  // ----- Tab 1: 概要 -----
+  function renderSummary(rows, stats) {
+    const k = $('kpis');
+    if (!rows) {
+      k.replaceChildren(el('div', { class: 'card kpi hero' }, el('p', { class: 'sub' }, '月次の成績ノートを読むとここに最新サマリーが表示されます')));
+      $('assetChart').replaceChildren();
+      $('accountMixCard').replaceChildren();
+      $('riskRealizedCard').replaceChildren();
+      return;
+    }
+    const last = rows[rows.length - 1], first = rows[0];
+
+    k.replaceChildren(
+      el('div', { class: 'card kpi hero' },
+        el('div', { class: 'eyebrow' }, el('span', {}, '証券口座 合計資産'), el('span', { class: 'badge neutral' }, monthName(last))),
+        el('p', { class: 'val' }, yen(last.total)),
+        el('div', { class: 'foot-row' },
+          el('span', { class: 'badge ' + (last.gainYtd >= 0 ? 'up' : 'down') }, '前年末比 ' + signed(last.gainYtd) + ' (' + signedPct(last.ytd, 1) + ')'),
+          el('span', {}, first.label + '比 ' + signed(stats.sinceStartGain)))),
+      el('div', { class: 'card kpi' },
+        el('div', { class: 'eyebrow' }, el('span', {}, '今月の増減率'), el('span', { class: 'badge ' + ((last.alpha ?? 0) >= 0 ? 'up' : 'down') }, '対TOPIX ' + signedPt(last.alpha))),
+        el('p', { class: 'val ' + tone(last.rate) }, signedPct(last.rate, 2)),
+        el('div', { class: 'foot-row' }, el('span', {}, 'TOPIX ' + signedPct(last.topixRate, 2)), el('span', {}, signed(last.gainMonth)))),
+      el('div', { class: 'card kpi' },
+        el('div', { class: 'eyebrow' }, el('span', {}, '年初来（残高変化）'), el('span', { class: 'badge ' + ((last.alphaYtd ?? 0) >= 0 ? 'up' : 'down') }, signedPt(last.alphaYtd))),
+        el('p', { class: 'val ' + tone(last.ytd) }, signedPct(last.ytd, 1)),
+        el('div', { class: 'foot-row' }, el('span', {}, 'TOPIX ' + signedPct(last.topixYtd, 1)), el('span', { class: 'muted' }, '入出金含む'))),
+      el('div', { class: 'card kpi' },
+        el('div', { class: 'eyebrow' }, el('span', {}, '対TOPIX 月次勝率'), el('span', {}, stats.comparedMonths + 'か月')),
+        el('p', { class: 'val' }, stats.winMonths + '勝 ' + (stats.comparedMonths - stats.winMonths) + '敗'),
+        el('div', { class: 'foot-row' },
+          el('span', {}, '勝率 ' + pct(stats.winRate, 1)),
+          el('span', {}, '最大DD ' + signedPct(stats.maxDD, 1)))),
+      el('div', { class: 'card kpi' },
+        el('div', { class: 'eyebrow' }, el('span', {}, data.annual ? '累計確定損益（年次）' : '全期間 資産成長率')),
+        el('p', { class: 'val ' + tone(data.annual ? stats.cumRealized : stats.sinceStartRate) },
+          data.annual ? signed(stats.cumRealized) : signedPct(stats.sinceStartRate, 1)),
+        el('div', { class: 'foot-row' },
+          data.annual
+            ? el('span', {}, '譲渡 ' + man(stats.cumSale) + ' ＋ 配当 ' + man(stats.cumDiv))
+            : el('span', {}, 'TOPIX全期間 ' + signedPct(stats.sinceStartTopix, 1))))
+    );
+
+    // Asset Trajectory Chart (3 Modes)
+    const box = $('assetChart');
+    const modeSeg = segControl(
+      [['stacked', '口座積み上げ'], ['lines', '口座別折れ線'], ['indexed', '起点=100（vs TOPIX）']],
+      view.assetMode, v => { view.assetMode = v; saveView(); render(); }, '資産推移の表示形式'
+    );
+    box.replaceChildren(cardHead('資産残高の推移（' + first.label + '〜）', modeSeg));
+
+    if (view.assetMode === 'indexed') {
+      const sMe = { name: '合計資産（起点=100、入出金含む）', color: 'c1', bold: true, fill: true, values: rows.map(m => m.indexMe) };
+      const sTp = { name: 'TOPIX（起点=100）', color: 'c0', dash: true, values: rows.map(m => m.indexTopix) };
+      box.append(legend([sMe, sTp]), lineOrAreaChart(box, {
+        labels: rows.map(shortMonth), series: [sMe, sTp],
+        yfmt: v => v.toFixed(0), endFmt: v => v.toFixed(1),
+        hollow: rows.map(m => m.provisional), markers: rows.map(m => m.capitalFlowFlag), height: 290,
+        tipOf: i => [
+          monthName(rows[i]),
+          '資産指数 ' + (rows[i].indexMe?.toFixed(1) ?? '—') + '（' + yen(rows[i].total) + '）',
+          'TOPIX指数 ' + (rows[i].indexTopix?.toFixed(1) ?? '—') + '（' + (rows[i].topix?.toFixed(2) ?? '—') + '）',
+          rows[i].capitalFlowFlag ? '※ 単月±25%超の口座変動（入出金影響）あり' : '',
+        ].filter(Boolean).join('\n'),
+      }));
+    } else if (view.assetMode === 'stacked') {
+      const areas = data.monthly.accounts.map((a, i) => ({ name: a, color: ACC[(i + 1) % ACC.length], values: rows.map(m => m.values[a]) }));
+      const totalLine = { name: '合計', color: 'ink', bold: true, values: rows.map(m => m.total) };
+      box.append(legend([totalLine, ...areas], true), lineOrAreaChart(box, {
+        labels: rows.map(shortMonth), series: [totalLine], stackedAreas: areas,
+        yfmt: man, endFmt: man, hollow: rows.map(m => m.provisional), markers: rows.map(m => m.capitalFlowFlag), height: 290,
+        tipOf: i => [
+          monthName(rows[i]),
+          '合計 ' + yen(rows[i].total) + '（前月比 ' + signedPct(rows[i].rate) + '）',
+          ...areas.map(a => a.name + ' ' + yen(a.values[i])),
+        ].join('\n'),
+      }));
+    } else {
+      const series = [
+        { name: '合計', color: 'c1', bold: true, fill: true, values: rows.map(m => m.total) },
+        ...data.monthly.accounts.map((a, i) => ({ name: a, color: ACC[(i + 1) % ACC.length], values: rows.map(m => m.values[a]) })),
+      ];
+      box.append(legend(series), lineOrAreaChart(box, {
+        labels: rows.map(shortMonth), series,
+        yfmt: man, endFmt: man, hollow: rows.map(m => m.provisional), markers: rows.map(m => m.capitalFlowFlag), height: 290,
+        tipOf: i => [
+          monthName(rows[i]),
+          ...series.map(s => s.name + ' ' + yen(s.values[i])),
+          '前月比 ' + signedPct(rows[i].rate) + '（TOPIX ' + signedPct(rows[i].topixRate) + '）',
+        ].join('\n'),
+      }));
+    }
+
+    // Sub-panel Left: Latest Account Share & Change
+    const accParts = data.monthly.accounts.map((a, i) => {
+      const v = last.values[a] ?? 0;
+      const baseV = last.base?.values[a] ?? first.values[a] ?? null;
+      return {
+        name: a, value: v, share: last.total ? v / last.total : 0,
+        diff: baseV != null ? v - baseV : null,
+        color: ACC[(i + 1) % ACC.length],
+      };
+    });
+    $('accountMixCard').replaceChildren(
+      cardHead('最新時点の口座別残高・構成比', monthName(last)),
+      el('div', { class: 'hbar' }, accParts.filter(p => p.value > 0).map(p =>
+        el('span', { style: 'width:' + (p.share * 100).toFixed(2) + '%;background:var(--' + p.color + ')' }))),
+      dataTable([['証券口座', 'l'], ['最新残高'], ['構成比'], [last.base ? '前年末比' : '起点比']],
+        accParts.map(p => ({ cells: [
+          el('span', { style: 'display:inline-flex;align-items:center;gap:6px;font-weight:650' },
+            el('i', { style: 'width:9px;height:9px;border-radius:2px;background:var(--' + p.color + ');display:inline-block' }), p.name),
+          yen(p.value), pct(p.share, 1),
+          p.diff != null ? [signed(p.diff), tone(p.diff)] : '—',
+        ] })))
+    );
+
+    // Sub-panel Right: Risk & Realized Return Summary
+    const summaryItems = [
+      ['記録開始来の資産増減', signed(stats.sinceStartGain) + '（' + signedPct(stats.sinceStartRate, 1) + ' ／ 同期間TOPIX ' + signedPct(stats.sinceStartTopix, 1) + '）'],
+      ['最大ドローダウン（月末ベース）', signedPct(stats.maxDD, 1) + (stats.maxDDPeriod ? '（' + stats.maxDDPeriod + '）' : '') + ' ／ TOPIX最大DD ' + signedPct(stats.topixMaxDD, 1)],
+      ['入出金影響推定月（単月±25%超）', stats.flowMonths.length ? stats.flowMonths.join('、') : 'なし'],
+    ];
+    if (data.annual) {
+      summaryItems.push(['累計確定損益（全記録年）', signed(stats.cumRealized) + '（譲渡損益 ' + signed(stats.cumSale) + ' ＋ 受取配当 ' + yen(stats.cumDiv) + '）']);
+      if (stats.latestDividendPlan != null) summaryItems.push(['最新の年間配当予想（年次台帳）', yen(stats.latestDividendPlan) + '（月平均 ' + yen(stats.latestDividendPlan / 12) + '）']);
+    }
+    $('riskRealizedCard').replaceChildren(
+      cardHead('全期間ハイライト・リスク指標', first.key + ' 〜 ' + last.key),
+      dataTable([['項目', 'l'], ['数値・状態']], summaryItems.map(([kText, vText]) => ({ cells: [kText, vText] })))
+    );
+  }
+
+  // ----- Tab 2: 月次・対TOPIX -----
+  function renderMonthly(rows) {
+    if (!rows) {
+      for (const id of ['yearSelector', 'monthBars', 'ytdChart', 'monthTable']) $(id).replaceChildren(el('p', { class: 'none' }, '月次のノートを読むと表示します'));
+      return;
+    }
+    const years = [...new Set(rows.filter(m => m.rate != null).map(m => m.year))];
+    if (view.year !== -1 && !years.includes(view.year)) view.year = years[years.length - 1];
+    $('yearSelector').replaceChildren(segControl(
+      [...years.map(y => [y, y + '年']), [-1, '全期間']],
+      view.year, v => { view.year = v; saveView(); render(); }, '対象年'
+    ));
+
+    const ys = view.year === -1 ? rows.filter(m => m.rate != null) : rows.filter(m => m.year === view.year);
+    const xLabels = ys.map(m => (view.year === -1 ? shortMonth(m) : m.month + '月'));
+    const hasOutlier = ys.some(m => Math.abs(m.rate ?? 0) > 0.15 || Math.abs(m.alpha ?? 0) > 0.15);
+
+    // Chart 1: Monthly Return or Alpha vs TOPIX
+    const box1 = $('monthBars');
+    const barControls = el('div', { class: 'controls-bar' },
+      segControl([['compare', '自分 vs TOPIX'], ['alpha', '対TOPIX超過(α)']], view.monthBarMode, v => { view.monthBarMode = v; saveView(); render(); }, '月次グラフ種別'),
+      hasOutlier ? segControl([['clip', '±15%上限'], ['full', '全体']], view.clipFlow ? 'clip' : 'full', v => { view.clipFlow = v === 'clip'; saveView(); render(); }, 'スケール') : null
+    );
+    box1.replaceChildren(cardHead((view.year === -1 ? '全期間' : view.year + '年') + ' 月別リターン', barControls));
+
+    if (view.monthBarMode === 'alpha') {
+      box1.append(
+        el('div', { class: 'legend' },
+          el('span', {}, el('i', { class: 'box', style: 'background:var(--up)' }), 'TOPIXを上回った月（+pt）'),
+          el('span', {}, el('i', { class: 'box', style: 'background:var(--down)' }), 'TOPIXを下回った月（−pt）')),
+        groupedBarChart(box1, {
+          labels: xLabels, yfmt: v => signedPt(v, 0),
+          clipAbs: view.clipFlow && hasOutlier ? 0.15 : null,
+          colorBySign: true,
+          markers: ys.map(m => m.capitalFlowFlag),
+          series: [{ name: '対TOPIX超過', color: 'up', values: ys.map(m => m.alpha), faint: ys.map(m => m.provisional) }],
+          tipOf: i => [
+            monthName(ys[i]),
+            '対TOPIX差 ' + signedPt(ys[i].alpha, 2),
+            '自分 ' + signedPct(ys[i].rate, 2) + ' ／ TOPIX ' + signedPct(ys[i].topixRate, 2),
+            ys[i].capitalFlowFlag ? '※ 入出金影響推定月' : '',
+          ].filter(Boolean).join('\n'),
+        })
+      );
+    } else {
+      const me = { name: '自分（合計）', color: 'c1' }, tp = { name: 'TOPIX', color: 'c0' };
+      box1.append(legend([me, tp], true), groupedBarChart(box1, {
+        labels: xLabels, yfmt: v => (v * 100).toFixed(0) + '%',
+        clipAbs: view.clipFlow && hasOutlier ? 0.15 : null,
+        markers: ys.map(m => m.capitalFlowFlag),
+        series: [{ ...me, values: ys.map(m => m.rate), faint: ys.map(m => m.provisional) }, { ...tp, values: ys.map(m => m.topixRate) }],
+        tipOf: i => [
+          monthName(ys[i]),
+          '自分 ' + signedPct(ys[i].rate, 2) + '（' + signed(ys[i].gainMonth) + '）',
+          'TOPIX ' + signedPct(ys[i].topixRate, 2) + '（差 ' + signedPt(ys[i].alpha, 2) + '）',
+          ...data.monthly.accounts.map(a => a + ' ' + signedPct(ys[i].accountRates[a])),
+        ].join('\n'),
+      }));
+    }
+
+    // Chart 2: Cumulative YTD / Full-period Return
+    const box2 = $('ytdChart');
+    const me = { name: '自分（合計）', color: 'c1' }, tp = { name: 'TOPIX', color: 'c0' };
+    if (view.year === -1) {
+      const first = rows[0];
+      const pts = rows.map(m => ({
+        ...m,
+        cumMe: first.total ? m.total / first.total - 1 : null,
+        cumTp: first.topix ? m.topix / first.topix - 1 : null,
+      }));
+      box2.replaceChildren(cardHead('全期間の累計変化率', first.label + '＝0%'), legend([me, tp]));
+      box2.append(lineOrAreaChart(box2, {
+        labels: pts.map(shortMonth), zero: true, yfmt: v => (v * 100).toFixed(0) + '%', endFmt: v => signedPct(v, 1),
+        hollow: pts.map(m => m.provisional),
+        series: [{ ...me, bold: true, fill: true, values: pts.map(m => m.cumMe) }, { ...tp, dash: true, values: pts.map(m => m.cumTp) }],
+        tipOf: i => [monthName(pts[i]), '自分 ' + signedPct(pts[i].cumMe, 2), 'TOPIX ' + signedPct(pts[i].cumTp, 2)].join('\n'),
+      }));
+    } else {
+      const base = ys[0]?.base;
+      const pts = base ? [{ ...base, ytd: 0, topixYtd: 0, dec: true }, ...ys] : ys;
+      box2.replaceChildren(cardHead(view.year + '年 年初来累計リターン', base ? '前年12月末＝0%' : ''), legend([me, tp]));
+      box2.append(lineOrAreaChart(box2, {
+        labels: pts.map(m => (m.dec ? '前年末' : m.month + '月')), zero: true,
+        yfmt: v => (v * 100).toFixed(0) + '%', endFmt: v => signedPct(v, 1),
+        hollow: pts.map(m => !m.dec && m.provisional),
+        series: [{ ...me, bold: true, fill: true, values: pts.map(m => m.ytd) }, { ...tp, dash: true, values: pts.map(m => m.topixYtd) }],
+        tipOf: i => [
+          pts[i].dec ? (view.year - 1) + '年12月末（基準）' : monthName(pts[i]),
+          '自分 ' + signedPct(pts[i].ytd, 2),
+          'TOPIX ' + signedPct(pts[i].topixYtd, 2),
+          pts[i].dec ? '' : '前年末比 ' + signed(pts[i].gainYtd),
+        ].filter(Boolean).join('\n'),
+      }));
+    }
+
+    // Monthly Table (with Rate / Balance Toggle for Accounts!)
+    const acc = data.monthly.accounts;
+    const tblSeg = segControl([['rate', '口座：前月比(%)'], ['balance', '口座：月末残高(¥)']], view.monthTableMode, v => { view.monthTableMode = v; saveView(); render(); }, '口座列の表示');
+    $('monthTable').replaceChildren(
+      cardHead((view.year === -1 ? '全期間' : view.year + '年') + ' 月次明細', tblSeg),
+      dataTable(
+        [
+          ['月', 'l'], ['合計残高'], ['前月比'], ['対TOPIX差'], ['年初来'],
+          ...acc.map(a => [a + (view.monthTableMode === 'balance' ? ' 残高' : ' 前月比')]),
+          ['TOPIX'], ['TOPIX月次'], ['TOPIX年初来'],
+        ],
+        ys.map(m => ({
+          cls: m.provisional ? 'prov' : '',
+          cells: [
+            (view.year === -1 ? m.year + '/' + m.month : m.month + '月') + (m.provisional ? '（暫定）' : '') + (m.capitalFlowFlag ? ' ▲' : ''),
+            yen(m.total),
+            [signedPct(m.rate), tone(m.rate)],
+            [signedPt(m.alpha), tone(m.alpha)],
+            [signedPct(m.ytd), tone(m.ytd)],
+            ...acc.map(a => view.monthTableMode === 'balance' ? yen(m.values[a]) : [signedPct(m.accountRates[a]), tone(m.accountRates[a])]),
+            m.topix == null ? '—' : m.topix.toFixed(2),
+            [signedPct(m.topixRate), tone(m.topixRate)],
+            [signedPct(m.topixYtd), tone(m.topixYtd)],
+          ],
+        })),
+        'sticky'
+      ),
+      data.monthly.notes.length ? el('div', { class: 'note-list sub' }, data.monthly.notes.map(n => el('p', {}, n))) : null
+    );
+  }
+
+  // ----- Tab 3: 年次・確定損益 -----
+  function renderAnnual(rows, checks) {
+    const a = data.annual;
+    if (!a) {
+      for (const id of ['realizedChart', 'yearEndChart', 'yearTable']) $(id).replaceChildren(el('p', { class: 'none' }, '年次の成績ノートを読むと表示します'));
+    } else {
+      const ys = a.years.filter(y => y.total || y.realized);
+      const ret = y => {
+        const dec = rows?.find(m => m.key === y.year + '-12'), last = rows ? [...rows].reverse().find(m => m.year === y.year) : null;
+        const m = dec || last;
+        return m && m.ytd != null ? { me: m.ytd, topix: m.topixYtd, mid: m !== dec || m.provisional } : null;
+      };
+
+      // 1. 確定損益の積み上げ棒グラフ（設計書どおり受取配当＋譲渡損益を積み上げ！）
+      const divSeries = { name: '受取配当（確定）', color: 'dividend', values: ys.map(y => kindSum(y, '配当')) };
+      const saleSeries = { name: '譲渡損益（確定）', color: 'sale', values: ys.map(y => kindSum(y, '譲渡損益')) };
+      const box1 = $('realizedChart');
+      const cumTotal = a.sum?.realized ?? add(ys, y => y.realized);
+      box1.replaceChildren(
+        cardHead('年間確定損益の推移（積み上げ）', el('span', { class: 'badge ok' }, '累計 ' + signed(cumTotal))),
+        legend([divSeries, saleSeries], true)
+      );
+      box1.append(stackedBarChart(box1, {
+        labels: ys.map(y => y.year + (y.partial ? '(途)' : '')),
+        series: [divSeries, saleSeries],
+        totalsText: ys.map(y => man(y.realized)),
+        faint: ys.map(y => y.partial),
+        yfmt: man,
+        tipOf: i => [
+          ys[i].label + (ys[i].partial ? '（年途中）' : ''),
+          '確定損益 合計 ' + signed(ys[i].realized),
+          '　うち譲渡損益 ' + signed(kindSum(ys[i], '譲渡損益')),
+          '　うち受取配当 ' + yen(kindSum(ys[i], '配当')),
+          ...a.accounts.filter(n => ys[i].byAccount[n]['譲渡損益'] != null || ys[i].byAccount[n]['配当'] != null)
+            .map(n => n + '：譲渡 ' + signed(ys[i].byAccount[n]['譲渡損益']) + ' ／ 配当 ' + yen(ys[i].byAccount[n]['配当'])),
+        ].join('\n'),
+      }));
+
+      // 2. 年末資産の構成推移（口座別積み上げ ⇔ 保有証券 vs 買付余力 切替！）
+      const box2 = $('yearEndChart');
+      const withAsset = ys.filter(y => y.total);
+      const endSeg = segControl(
+        [['account', '口座別'], ['invested', '保有証券 vs 余力']],
+        view.yearEndMode, v => { view.yearEndMode = v; saveView(); render(); }, '年末資産の内訳'
+      );
+      box2.replaceChildren(cardHead('年末資産の構成推移（積み上げ）', endSeg));
+
+      const assetSeries = view.yearEndMode === 'invested'
+        ? [
+            { name: '保有証券（株式等）', color: 'c1', values: withAsset.map(y => kindSum(y, '保有証券')) },
+            { name: '買付余力（証券現金）', color: 'c2', values: withAsset.map(y => kindSum(y, '余力')) },
+          ]
+        : a.accounts.map((accName, idx) => ({
+            name: accName, color: ACC[(idx + 1) % ACC.length],
+            values: withAsset.map(y => (y.byAccount[accName]['保有証券'] ?? 0) + (y.byAccount[accName]['余力'] ?? 0)),
+          }));
+      box2.append(legend(assetSeries, true), stackedBarChart(box2, {
+        labels: withAsset.map(y => y.year + (y.partial ? '(途)' : '')),
+        series: assetSeries,
+        totalsText: withAsset.map(y => man(y.total)),
+        faint: withAsset.map(y => y.partial),
+        yfmt: man,
+        tipOf: i => [
+          withAsset[i].label + (withAsset[i].partial ? '（年途中）' : ''),
+          '年末資産 合計 ' + yen(withAsset[i].total),
+          '保有証券 ' + yen(kindSum(withAsset[i], '保有証券')) + ' ／ 買付余力 ' + yen(kindSum(withAsset[i], '余力')),
+          ...a.accounts.map(n => n + ' ' + yen((withAsset[i].byAccount[n]['保有証券'] ?? 0) + (withAsset[i].byAccount[n]['余力'] ?? 0))),
+        ].join('\n'),
+      }));
+
+      // 3. 年次サマリー表（累計合計行付き）
+      const tableRows = ys.map((y, i) => {
+        const prev = i && ys[i - 1].total ? ys[i - 1].total : null, r = ret(y);
+        const realizedSale = kindSum(y, '譲渡損益'), realizedDiv = kindSum(y, '配当');
+        const secVal = kindSum(y, '保有証券'), cashVal = kindSum(y, '余力');
+        return {
+          cls: y.partial ? 'prov' : '',
+          cells: [
+            y.label + (y.partial ? '（途中）' : ''),
+            yen(y.total),
+            y.total ? yen(secVal) + ' / ' + man(cashVal) : '—',
+            prev ? [signed(y.total - prev), tone(y.total - prev)] : '—',
+            r ? [signedPct(r.me) + (r.mid ? '*' : ''), tone(r.me)] : '—',
+            r ? signedPct(r.topix) : '—',
+            yen(y.dividend),
+            [signed(realizedSale), tone(realizedSale)],
+            yen(realizedDiv),
+            [signed(y.realized), tone(y.realized)],
+            y.recovery == null ? '—' : y.recovery.toFixed(2) + '%',
+          ],
+        };
+      });
+      tableRows.push({
+        cls: 'sum-row',
+        cells: [
+          '累計合計', '—', '—', '—', '—', '—', '—',
+          [signed(add(ys, y => kindSum(y, '譲渡損益'))), tone(add(ys, y => kindSum(y, '譲渡損益')))],
+          yen(add(ys, y => kindSum(y, '配当'))),
+          [signed(cumTotal), tone(cumTotal)],
+          '—',
+        ],
+      });
+
+      $('yearTable').replaceChildren(
+        cardHead('年次サマリー表', ys.some(y => y.partial) ? '最新年の行は年途中の記録値' : ''),
+        dataTable(
+          [['年', 'l'], ['年末資産'], ['保有証券 / 余力'], ['前年末比増減'], ['年間増減率'], ['TOPIX'], ['予想年間配当'], ['確定譲渡損益'], ['受取配当'], ['確定損益計'], ['回収率']],
+          tableRows,
+          'sticky'
+        ),
+        el('div', { class: 'note-list sub' },
+          el('p', {}, '※ 確定損益計＝確定譲渡損益＋受取配当（記録済分）。回収率＝確定損益計÷年末資産。年間増減率は月次ノートの年初来（入出金含む）。'),
+          ...a.notes.map(n => el('p', {}, n)))
+      );
+    }
+
+    $('checks').replaceChildren(
+      cardHead('自動検算レポート', 'ずれがあってもノート本体は変更しません'),
+      el('ul', { class: 'checks' }, checks.map(c => el('li', {},
+        el('span', { class: 'badge ' + (c.bad.length ? 'warn' : 'ok') }, c.bad.length ? '! 要確認 ' + c.bad.length + '件' : '✓ OK'),
+        el('div', {}, el('b', {}, c.title), c.bad.length ? el('ul', {}, c.bad.map(b => el('li', {}, b))) : null))))
+    );
+  }
+
+  // ----- Main Render -----
+  function render() {
+    if (!data.monthly && !data.annual) return;
+    hideTip();
+    const rows = data.monthly ? computeMonthly(data.monthly) : null;
+    const stats = computePerformanceStats(rows, data.annual);
+    const checks = runChecks(data.monthly, data.annual), bad = add(checks, c => c.bad.length);
+    const last = rows?.[rows.length - 1];
+
+    $('latest').textContent = last ? '最新 ' + monthName(last) : '年次のみ読込済';
+    $('checkPill').textContent = bad ? '! 検算 要確認 ' + bad + '件' : '✓ 検算 OK';
+    $('checkPill').className = 'badge ' + (bad ? 'warn' : 'ok');
+    const at = k => (readAt[k] ? new Date(readAt[k]).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '未読込');
+    $('readAt').textContent = '月次: ' + at('monthly') + ' ／ 年次: ' + at('annual');
+
+    $('status').hidden = $('app').hidden = false;
+    $('empty').hidden = true;
+    applyTab(); // 表示中のタブを先に可視化してSVG幅を正確に測る
+    renderSummary(rows, stats);
+    renderMonthly(rows);
+    renderAnnual(rows, checks);
+  }
+
+  let width = innerWidth;
+  addEventListener('resize', () => { if (Math.abs(innerWidth - width) > 20) { width = innerWidth; render(); } });
+
+  // ----- Tabs -----
+  function applyTab() {
+    for (const t of TABS) {
+      const on = view.tab === t, b = $('tab-' + t);
+      b.setAttribute('aria-selected', pressed(on));
+      b.tabIndex = on ? 0 : -1;
+      $('panel-' + t).hidden = !on;
+    }
+    hideTip();
+  }
+  function setTab(t, focus) {
+    view.tab = t; saveView(); render();
+    scrollTo(0, 0);
+    if (focus) $('tab-' + t).focus();
+  }
+  for (const t of TABS) $('tab-' + t).addEventListener('click', () => setTab(t));
+  document.querySelector('.tabs').addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    setTab(TABS[(TABS.indexOf(view.tab) + step + TABS.length) % TABS.length], true);
+  });
+  $('checkPill').addEventListener('click', e => { e.preventDefault(); setTab('annual'); $('checks').scrollIntoView(); });
+
+  // ----- File Ingestion & Persistence -----
+  const kindOf = text => (isMonthly(text) ? 'monthly' : isAnnual(text) ? 'annual' : null);
+  const PARSE = { monthly: parseMonthly, annual: parseAnnual };
+  function use(kind, saved) {
+    data[kind] = PARSE[kind](saved.text);
+    readAt[kind] = saved.readAt;
+  }
+  function idbStore(storeName, mode, run) {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open('performance-dashboard', 2);
+      open.onupgradeneeded = () => {
+        const d = open.result;
+        if (!d.objectStoreNames.contains('handles')) d.createObjectStore('handles');
+        if (!d.objectStoreNames.contains('notes')) d.createObjectStore('notes');
+      };
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const d = open.result;
+        const tx = d.transaction(storeName, mode), req = run(tx.objectStore(storeName));
+        tx.oncomplete = () => { d.close(); resolve(req?.result); };
+        tx.onabort = tx.onerror = () => { d.close(); reject(tx.error); };
+      };
+    });
+  }
+  const db = (mode, run) => idbStore('handles', mode, run);
+
+  async function persistSavedNote(kind, saved) {
+    try {
+      await idbStore('notes', 'readwrite', s => s.put(saved, kind));
+      localStorage.removeItem(KEYS[kind]);
+      return true;
+    } catch {
+      try { localStorage.setItem(KEYS[kind], JSON.stringify(saved)); return true; } catch { return false; }
+    }
+  }
+
+  async function readFiles(files) {
+    const texts = await Promise.all(files.map(f => f.text()));
+    const kinds = texts.map(kindOf);
+    if (kinds.every(k => !k)) throw new Error('月次・年次の成績の表が見つかりません');
+    let failed = false;
+    for (let i = 0; i < texts.length; i++) {
+      if (!kinds[i]) continue;
+      const saved = { text: texts[i], readAt: Date.now() };
+      use(kinds[i], saved);
+      if (!(await persistSavedNote(kinds[i], saved))) failed = true;
+    }
+    render();
+    say(failed ? '表示しましたが、この端末には内容を保存できませんでした' : kinds.some(k => !k) ? '成績の表がないファイルは読み飛ばしました' : '');
+    return kinds;
+  }
+  const guard = fn => async (...args) => {
+    try { await fn(...args); } catch (e) { if (e.name !== 'AbortError') say('読めませんでした：' + e.message); }
+  };
+
+  $('pick').addEventListener('click', guard(async () => {
+    const hs = await window.showOpenFilePicker({ multiple: true });
+    const files = await Promise.all(hs.map(h => h.getFile()));
+    const kinds = await readFiles(files);
+    for (const [i, h] of hs.entries()) {
+      if (!kinds[i]) continue;
+      handles[kinds[i]] = h;
+      await db('readwrite', s => s.put(h, kinds[i])).catch(() => {});
+    }
+    $('refresh').hidden = !Object.keys(handles).length;
+  }));
+  $('refresh').addEventListener('click', guard(async () => {
+    const files = [];
+    for (const h of Object.values(handles)) {
+      if (await h.requestPermission({ mode: 'read' }) !== 'granted') { say('読み取りが許可されませんでした'); return; }
+      files.push(await h.getFile());
+    }
+    await readFiles(files);
+  }));
+  $('file').addEventListener('change', guard(async e => {
+    const files = [...e.target.files];
+    if (!files.length) return;
+    try { await readFiles(files); } finally { e.target.value = ''; }
+  }));
+  addEventListener('dragover', e => { e.preventDefault(); document.body.classList.add('drop'); });
+  addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
+  addEventListener('drop', guard(async e => {
+    e.preventDefault();
+    document.body.classList.remove('drop');
+    if (e.dataTransfer.files.length) await readFiles([...e.dataTransfer.files]);
+  }));
+  $('clear').addEventListener('click', guard(async () => {
+    for (const k of [...Object.values(KEYS), VIEW, P + 'syncSha', P + 'syncAt']) localStorage.removeItem(k);
+    await idbStore('notes', 'readwrite', s => s.clear()).catch(() => {});
+    if (canPick) await db('readwrite', s => s.clear()).catch(() => {});
+    location.reload();
+  }));
+
+  // ----- Shared AES-256-GCM Auto-Sync & PWA Persistence -----
+  const APP_ID = 'performance';
+  const SHARED_SYNC_DB = 'yshii-sync-v1';
+  const SHARED_KEY_LS = 'yshii-sync:key';
+  const SYNC_SHA_KEY = P + 'syncSha';
+  const SYNC_AT_KEY = P + 'syncAt';
+  const NOTE_KINDS = ['monthly', 'annual'];
+  let syncBusy = false, lastSyncCheckMs = 0, msgClearTimer = null;
+
+  function syncKvIdb(mode, fn) {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open(SHARED_SYNC_DB, 1);
+      open.onupgradeneeded = () => {
+        if (!open.result.objectStoreNames.contains('kv')) open.result.createObjectStore('kv');
+      };
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const d = open.result;
+        const tx = d.transaction('kv', mode), req = fn(tx.objectStore('kv'));
+        tx.oncomplete = () => { d.close(); resolve(req?.result); };
+        tx.onabort = tx.onerror = () => { d.close(); reject(tx.error); };
+      };
+    });
+  }
+
+  function requestPersistentStorage() {
+    try { navigator.storage?.persist?.().catch(() => {}); } catch { /* ignore */ }
+  }
+
+  async function loadSyncKey() {
+    const ls = parseSyncKey(localStorage.getItem(SHARED_KEY_LS));
+    if (ls) {
+      syncKvIdb('readwrite', s => s.put(ls.keyStr, 'masterKey')).catch(() => {});
+      return ls.keyStr;
+    }
+    const idbVal = await syncKvIdb('readonly', s => s.get('masterKey')).catch(() => null);
+    const parsed = parseSyncKey(idbVal);
+    if (parsed) {
+      try { localStorage.setItem(SHARED_KEY_LS, parsed.keyStr); } catch { /* ignore */ }
+      return parsed.keyStr;
+    }
+    return null;
+  }
+
+  async function saveSyncKey(keyStr) {
+    try { localStorage.setItem(SHARED_KEY_LS, keyStr); } catch { /* ignore */ }
+    await syncKvIdb('readwrite', s => s.put(keyStr, 'masterKey')).catch(() => {});
+    requestPersistentStorage();
+    updateSyncButtons(true);
+  }
+
+  async function removeSyncKey() {
+    localStorage.removeItem(SHARED_KEY_LS);
+    localStorage.removeItem(SYNC_SHA_KEY);
+    localStorage.removeItem(SYNC_AT_KEY);
+    await syncKvIdb('readwrite', s => s.delete('masterKey')).catch(() => {});
+    updateSyncButtons(false);
+  }
+
+  function updateSyncButtons(hasKey) {
+    const b = $('syncBtn');
+    if (b) b.textContent = hasKey ? '↻ 同期' : '🔑 自動同期';
+  }
+
+  function flashMessage(msg, ms = 3600) {
+    clearTimeout(msgClearTimer);
+    say(msg);
+    if (msg && ms > 0) msgClearTimer = setTimeout(() => { if ($('message').textContent === msg) say(''); }, ms);
+  }
+
+  async function syncRemote({ manual = false, keyOverride = null } = {}) {
+    if (syncBusy) return false;
+    const keyStr = keyOverride || await loadSyncKey();
+    updateSyncButtons(!!keyStr);
+    if (!keyStr) {
+      if (manual) openSyncDialog();
+      return false;
+    }
+    if (!/^https?:$/.test(location.protocol)) {
+      if (manual) say('ローカル表示中は「ノートを開く」をご利用ください（Web公開URLで自動同期が動作します）');
+      return false;
+    }
+    syncBusy = true;
+    lastSyncCheckMs = Date.now();
+    if (manual) say('暗号化スナップショットを同期中…');
+    try {
+      const res = await fetch('./sync.enc?t=' + Math.floor(Date.now() / 30000), { cache: 'no-store' });
+      if (!res.ok) {
+        if (manual) say('暗号化データ（sync.enc）が見つかりません（HTTP ' + res.status + '）');
+        return false;
+      }
+      const bundle = await decryptSyncBundle(await res.arrayBuffer(), keyStr, APP_ID);
+      const prevSha = localStorage.getItem(SYNC_SHA_KEY);
+      const stamp = bundle.generatedAt || Date.now();
+      const fmtStamp = new Date(stamp).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      if (!manual && prevSha && prevSha === bundle.sha256 && (data.monthly || data.annual)) return true;
+      let applied = 0;
+      for (const kind of NOTE_KINDS) {
+        const text = bundle.notes[kind];
+        if (typeof text === 'string' && text.length > 0) {
+          const saved = { text, readAt: stamp };
+          use(kind, saved);
+          await persistSavedNote(kind, saved);
+          applied++;
+        }
+      }
+      if (applied > 0 && (data.monthly || data.annual)) {
+        try {
+          localStorage.setItem(SYNC_SHA_KEY, bundle.sha256 || '');
+          localStorage.setItem(SYNC_AT_KEY, String(stamp));
+        } catch { /* ignore */ }
+        render();
+        flashMessage('✓ 最新データを同期しました（' + applied + '台帳 / ' + fmtStamp + '更新）', manual ? 5000 : 3200);
+        return true;
+      }
+      return false;
+    } catch (e) {
+      if (manual || (!data.monthly && !data.annual)) say('自動同期エラー：' + e.message);
+      return false;
+    } finally {
+      syncBusy = false;
+    }
+  }
+
+  async function openSyncDialog() {
+    const dlg = $('syncDlg');
+    const curKey = await loadSyncKey();
+    const lastAt = Number(localStorage.getItem(SYNC_AT_KEY) || 0);
+    const lastText = lastAt ? new Date(lastAt).toLocaleString('ja-JP') : '未同期';
+    const inp = el('input', {
+      type: 'password',
+      placeholder: '256bit同期キー または #syncKey=... 付きURLを貼り付け',
+      value: curKey || '',
+      autocomplete: 'off',
+      spellcheck: 'false',
+      style: 'width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface)',
+    });
+    const statusLine = el('p', { class: 'sub', style: 'margin-top:6px' },
+      curKey ? ('状態：✓ 同期キー登録済（最終同期 ' + lastText + '）— 同一オリジンの全ダッシュボードで共通利用されます') : '状態：未登録（初回のみ登録すると、以後はiPhoneで開くだけで自動更新されます）');
+
+    const applyInput = async rawVal => {
+      const parsed = parseSyncKey(rawVal);
+      if (!parsed) { statusLine.textContent = 'エラー：有効な256bit同期キーが見つかりません'; return; }
+      await saveSyncKey(parsed.keyStr);
+      dlg.close();
+      await syncRemote({ manual: true, keyOverride: parsed.keyStr });
+    };
+
+    dlg.replaceChildren(
+      el('div', { class: 'dlg-head' },
+        el('div', {},
+          el('span', { class: 'badge ok' }, 'AES-256-GCM AUTO SYNC'),
+          el('h2', { style: 'margin-top:4px' }, 'iPhone / ブラウザ自動同期設定')),
+        el('button', { class: 'btn sm', type: 'button', onclick: () => dlg.close() }, '閉じる ✕')),
+      el('p', { class: 'sub' }, 'PC側で生成された共通マスター同期キー（またはペアリングURL）を1回登録すると、毎回ファイルを選択し直すことなく最新の暗号化スナップショットを端末内で自動復号します。iPhoneでは Safari の共有メニューから「ホーム画面に追加」すると保存領域も永続化されます。'),
+      el('div', { style: 'margin-top:12px' }, inp, statusLine),
+      el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:12px' },
+        el('button', { class: 'btn main', type: 'button', onclick: () => applyInput(inp.value) }, '保存して今すぐ同期'),
+        navigator.clipboard?.readText ? el('button', {
+          class: 'btn', type: 'button',
+          onclick: async () => {
+            try { const t = await navigator.clipboard.readText(); inp.value = t.trim(); await applyInput(inp.value); }
+            catch { statusLine.textContent = 'クリップボードを読み取れませんでした。入力欄に直接貼り付けてください'; }
+          },
+        }, '📋 貼り付けて同期') : null,
+        curKey ? el('button', {
+          class: 'btn', type: 'button',
+          onclick: async () => { await removeSyncKey(); dlg.close(); say('この端末の自動同期キーを解除しました'); },
+        }, '同期キーを解除') : null)
+    );
+    dlg.showModal();
+  }
+
+  $('syncDlg').addEventListener('click', e => {
+    const r = $('syncDlg').getBoundingClientRect();
+    if (e.target === $('syncDlg') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) $('syncDlg').close();
+  });
+  $('syncBtn').addEventListener('click', guard(async () => {
+    const k = await loadSyncKey();
+    if (!k) await openSyncDialog();
+    else await syncRemote({ manual: true, keyOverride: k });
+  }));
+  $('syncCfgBtn')?.addEventListener('click', () => openSyncDialog());
+  $('emptySyncBtn')?.addEventListener('click', () => openSyncDialog());
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastSyncCheckMs > 60000) {
+      syncRemote({ manual: false });
+    }
+  });
+
+  function applyTheme() {
+    if (view.theme === 'auto') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = view.theme;
+    $('theme').value = view.theme;
+  }
+  $('theme').addEventListener('change', e => { view.theme = e.target.value; saveView(); applyTheme(); });
+
+  // ----- Boot -----
+  $('pick').hidden = !canPick;
+  $('fileLabel').hidden = canPick;
+  requestPersistentStorage();
+
+  let hashPairedKey = null;
+  if (location.hash && /(?:syncKey|key)=/.test(location.hash)) {
+    const parsed = parseSyncKey(decodeURIComponent(location.hash));
+    if (parsed) {
+      hashPairedKey = parsed.keyStr;
+      try { localStorage.setItem(SHARED_KEY_LS, parsed.keyStr); } catch { /* ignore */ }
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  updateSyncButtons(!!parseSyncKey(localStorage.getItem(SHARED_KEY_LS)));
+
+  const load = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const v = load(VIEW);
+  if (v) {
+    if (THEMES.includes(v.theme)) view.theme = v.theme;
+    if (TABS.includes(v.tab)) view.tab = v.tab;
+    if (Number.isInteger(v.year)) view.year = v.year;
+    if (['stacked', 'lines', 'indexed'].includes(v.assetMode)) view.assetMode = v.assetMode;
+    if (['compare', 'alpha'].includes(v.monthBarMode)) view.monthBarMode = v.monthBarMode;
+    if (typeof v.clipFlow === 'boolean') view.clipFlow = v.clipFlow;
+    if (['rate', 'balance'].includes(v.monthTableMode)) view.monthTableMode = v.monthTableMode;
+    if (['account', 'invested'].includes(v.yearEndMode)) view.yearEndMode = v.yearEndMode;
+  }
+  applyTheme();
+
+  const legacyMigrations = [];
+  for (const kind of NOTE_KINDS) {
+    const saved = load(KEYS[kind]);
+    if (saved) {
+      try {
+        use(kind, saved);
+        legacyMigrations.push([kind, saved]);
+      } catch (e) { say('前回の内容を表示できませんでした：' + e.message); }
+    }
+  }
+  render();
+
+  (async () => {
+    if (hashPairedKey) await saveSyncKey(hashPairedKey);
+    for (const [kind, saved] of legacyMigrations) await persistSavedNote(kind, saved);
+    let updatedFromIdb = false;
+    for (const kind of NOTE_KINDS) {
+      const saved = await idbStore('notes', 'readonly', s => s.get(kind)).catch(() => null);
+      if (saved?.text && (!readAt[kind] || saved.readAt > readAt[kind])) {
+        try {
+          use(kind, saved);
+          updatedFromIdb = true;
+        } catch { /* ignore */ }
+      }
+    }
+    if (updatedFromIdb) render();
+    if (canPick) {
+      for (const kind of NOTE_KINDS) {
+        db('readonly', s => s.get(kind)).then(h => { if (h) { handles[kind] = h; $('refresh').hidden = false; } }).catch(() => {});
+      }
+    }
+    await syncRemote({ manual: !!hashPairedKey, keyOverride: hashPairedKey });
+  })();
+})();
+</script>
+</body>
+</html>
